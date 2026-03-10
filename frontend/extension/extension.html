@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en" data-motion="normal">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Mode</title>
+  <script src="init.js"></script>
+  <link rel="stylesheet" href="extension.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ========== MAIN SCREEN ========== -->
+  <div class="screen" id="screen-main">
+    <div class="container">
+
+      <!-- Header -->
+      <header class="header">
+        <div class="header-brand">
+          <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <circle cx="17.5" cy="17.5" r="3.5" />
+          </svg>
+          <h1 class="header-title">Focus Mode</h1>
+        </div>
+        <button class="icon-btn" id="btn-help" aria-label="Help">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2" />
+            <text x="12" y="16" text-anchor="middle" font-size="12" font-weight="600">?</text>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Focus Toggle Card -->
+      <div class="card focus-card" id="focus-card">
+        <div class="focus-card-content">
+          <span class="focus-card-title">Enable Focus Mode</span>
+          <span class="focus-card-sub">Silence distractions on Canvas</span>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="focus-toggle">
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+        </label>
+      </div>
+
+      <!-- Personalization Card -->
+      <div class="card settings-card">
+        <div class="settings-card-header">
+          <svg class="settings-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24"/>
+          </svg>
+          <span class="settings-card-title">Personalization</span>
+        </div>
+        <div class="personalization-grid">
+          <button class="personalization-btn" id="btn-themes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+            </svg>
+            <span>Themes</span>
+          </button>
+          <button class="personalization-btn" id="btn-font-size">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 20h16M6 16h12M8 12h8M10 8h4M12 4v16"/>
+            </svg>
+            <span>Font Size</span>
+          </button>
+          <button class="personalization-btn" id="btn-music">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/>
+              <circle cx="18" cy="16" r="3"/>
+            </svg>
+            <span>Music</span>
+          </button>
+          <button class="personalization-btn" id="btn-affirmations">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/>
+              <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/>
+            </svg>
+            <span>Affirmations</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Focus Settings Card -->
+      <div class="card settings-card">
+        <div class="settings-card-header">
+          <svg class="settings-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="settings-card-title">Hide Distractions</span>
+        </div>
+        <div class="settings-list">
+          <div class="setting-row">
+            <span class="setting-label">Hide Announcements</span>
+            <label class="toggle small">
+              <input type="checkbox" id="setting-hide-announcements">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">Hide Quizzes from Feed</span>
+            <label class="toggle small">
+              <input type="checkbox" id="setting-hide-quizzes">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">Hide Assignments from Feed</span>
+            <label class="toggle small">
+              <input type="checkbox" id="setting-hide-assignments">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">Hide Zoom/Meet Links</span>
+            <label class="toggle small">
+              <input type="checkbox" id="setting-filter-meetings">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifications Card -->
+      <div class="card settings-card">
+        <div class="settings-card-header">
+          <svg class="settings-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="settings-card-title">Notifications</span>
+        </div>
+        <div class="settings-list">
+          <div class="setting-row">
+            <span class="setting-label">Due Date Alerts</span>
+            <label class="toggle small">
+              <input type="checkbox" id="setting-due-dates" checked>
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">Break Reminders</span>
+            <label class="toggle small">
+              <input type="checkbox" id="setting-smart-reminders">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">Motivational Quotes</span>
+            <label class="toggle small">
+              <input type="checkbox" id="setting-affirmations">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Progress Card -->
+      <div class="card progress-card" id="btn-progress">
+        <div class="progress-header">
+          <span class="progress-label">WEEKLY PROGRESS</span>
+          <svg class="progress-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+            <polyline points="17 6 23 6 23 12" />
+          </svg>
+        </div>
+        <div class="progress-stats">
+          <div class="progress-stat">
+            <span class="stat-number">0</span>
+            <span class="stat-label"><span class="dot green"></span> Assignments Done</span>
+          </div>
+          <div class="progress-stat">
+            <span class="stat-number">0</span>
+            <span class="stat-label"><span class="dot orange"></span> Day Streak</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Items -->
+      <nav class="menu">
+        <button class="menu-item primary" id="btn-dashboard">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span class="menu-label">Today's Focus Dashboard</span>
+          <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+
+        <button class="menu-item" id="btn-summarize">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <span class="menu-label">Summarize Page</span>
+          <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+
+        <button class="menu-item" id="btn-endpoint-tester">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <span class="menu-label">Test Endpoint</span>
+          <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+
+        <button class="menu-item" id="btn-stats">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          <span class="menu-label">View Statistics</span>
+          <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+
+        <button class="menu-item" id="btn-feedback">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M16 8v-4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v4" />
+            <path d="M8 16v4a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-4" />
+          </svg>
+          <span class="menu-label">Send Feedback</span>
+          <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+
+        <button class="menu-item" id="btn-reset-default">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span class="menu-label">Reset to Default</span>
+          <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Logout Button -->
+      <button class="logout-btn" id="btn-logout" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span>LOGOUT</span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ========== WEEKLY PROGRESS SCREEN ========== -->
+  <div class="screen" id="screen-progress">
+    <div class="container">
+
+      <header class="subheader">
+        <button class="back-btn" data-back aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <h2 class="subheader-title">Weekly Progress</h2>
+      </header>
+
+      <div class="stats-cards">
+        <div class="stat-card green">
+          <span class="stat-card-number">0</span>
+          <span class="stat-card-label">Assignments<br>Completed</span>
+        </div>
+        <div class="stat-card orange">
+          <span class="stat-card-number">0</span>
+          <span class="stat-card-label">Daily Streak</span>
+        </div>
+      </div>
+
+      <div class="card activity-card">
+        <span class="activity-label">ACTIVITY LAST 7 DAYS</span>
+        <div class="activity-chart">
+          <div class="chart-bars">
+            <div class="chart-bar" style="--height: 0%"></div>
+            <div class="chart-bar" style="--height: 0%"></div>
+            <div class="chart-bar" style="--height: 0%"></div>
+            <div class="chart-bar" style="--height: 0%"></div>
+            <div class="chart-bar" style="--height: 0%"></div>
+            <div class="chart-bar" style="--height: 0%"></div>
+            <div class="chart-bar" style="--height: 0%"></div>
+          </div>
+          <div class="chart-labels">
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span class="active">Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+            <span>Sun</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="motivation-text">
+        "Stay focused and track your progress here!"
+      </p>
+
+      <button class="btn-secondary" id="btn-canvas">
+        View Full Canvas
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          <polyline points="15 3 21 3 21 9" />
+          <line x1="10" y1="14" x2="21" y2="3" />
+        </svg>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ========== SEND FEEDBACK SCREEN ========== -->
+  <div class="screen" id="screen-feedback">
+    <div class="container">
+
+      <header class="subheader">
+        <button class="back-btn" data-back aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <h2 class="subheader-title">Send Feedback</h2>
+      </header>
+
+      <p class="feedback-intro">Your feedback helps us build a calmer Canvas experience.</p>
+
+      <div class="form-group">
+        <label class="form-label">What's on your mind?</label>
+        <div class="select-wrapper">
+          <select id="feedback-category">
+            <option value="general">General Feedback</option>
+            <option value="bug">I found a bug</option>
+            <option value="feature">Feature request</option>
+            <option value="other">Other</option>
+          </select>
+          <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Your Feedback</label>
+        <textarea id="feedback-message" class="textarea" placeholder="Tell us more... (we're listening)"
+          rows="5"></textarea>
+      </div>
+
+      <button class="btn-primary" id="btn-submit-feedback">Submit Feedback</button>
+      <button class="btn-ghost" data-back>Back</button>
+
+      <p class="footer-text">
+        <span class="dot green"></span> FOCUS MODE EXTENSION
+      </p>
+
+    </div>
+  </div>
+
+  <!-- ========== SUMMARY SCREEN ========== -->
+  <div class="screen" id="screen-summary">
+    <div class="container">
+      <header class="subheader">
+        <button class="back-btn" data-back aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <h2 class="subheader-title">Page Summary</h2>
+      </header>
+
+      <div id="summary-loading" class="summary-state">
+        <div class="spinner"></div>
+        <p class="summary-status-text">Analyzing page content...</p>
+        <p class="summary-sub-text">This may take a moment.</p>
+      </div>
+
+      <div id="summary-content" class="summary-state" style="display: none;">
+        <div class="card summary-card">
+          <div id="summary-text" class="summary-body"></div>
+        </div>
+
+        <div class="summary-actions">
+          <button class="btn-secondary" id="btn-copy-summary">Copy</button>
+        </div>
+      </div>
+
+      <div id="summary-error" class="summary-state" style="display: none;">
+        <div class="error-icon">⚠️</div>
+        <p class="error-text">Failed to generate summary.</p>
+        <button class="btn-secondary" data-back>Try Again</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== SETTINGS SCREEN ========== -->
+  <div class="screen" id="screen-settings">
+    <div class="container">
+
+      <header class="subheader">
+        <button class="back-btn" data-back aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <h2 class="subheader-title">Settings</h2>
+      </header>
+
+      <!-- Appearance Section -->
+      <section class="settings-section">
+        <h3 class="section-title">THEME SELECTION</h3>
+        <div class="theme-grid">
+          <label class="theme-option">
+            <input type="radio" name="theme" value="pastel" checked>
+            <div class="theme-preview pastel">
+              <div class="theme-preview-bar"></div>
+              <div class="theme-preview-dots">
+                <span class="blue"></span>
+                <span class="green"></span>
+              </div>
+            </div>
+            <span class="theme-name">Calming Pastels</span>
+          </label>
+          <label class="theme-option">
+            <input type="radio" name="theme" value="contrast">
+            <div class="theme-preview contrast">
+              <div class="theme-preview-bar dark"></div>
+              <div class="theme-preview-dots">
+                <span class="dark"></span>
+                <span class="orange"></span>
+              </div>
+            </div>
+            <span class="theme-name">High Contrast</span>
+          </label>
+          <label class="theme-option">
+            <input type="radio" name="theme" value="dark">
+            <div class="theme-preview dark">
+              <div class="theme-preview-bar light"></div>
+              <div class="theme-preview-dots">
+                <span class="gray"></span>
+                <span class="blue"></span>
+              </div>
+            </div>
+            <span class="theme-name">Dark Mode</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Focus Options -->
+      <section class="settings-section">
+        <h3 class="section-title">FOCUS OPTIONS</h3>
+
+        <div class="setting-row">
+          <span class="setting-label">Block distracting sites</span>
+          <label class="toggle small">
+            <input type="checkbox" id="setting-block" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-label">Due date reminders</span>
+          <label class="toggle small">
+            <input type="checkbox" id="setting-reminders" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-label">Break down tasks (AI)</span>
+          <label class="toggle small">
+            <input type="checkbox" id="setting-ai" checked>
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Sound -->
+      <section class="settings-section">
+        <h3 class="section-title">AMBIENT SOUNDS</h3>
+
+        <div class="setting-row">
+          <div class="setting-with-icon">
+            <span class="setting-icon">🎵</span>
+            <span class="setting-label">Lo-fi Beats</span>
+          </div>
+          <label class="toggle small">
+            <input type="checkbox" id="setting-lofi">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-with-icon">
+            <span class="setting-icon">🌧</span>
+            <span class="setting-label">Gentle Rain</span>
+          </div>
+          <label class="toggle small">
+            <input type="checkbox" id="setting-rain">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Accessibility -->
+      <section class="settings-section">
+        <h3 class="section-title">ACCESSIBILITY</h3>
+
+        <div class="setting-row">
+          <span class="setting-label">Reduce animations</span>
+          <label class="toggle small">
+            <input type="checkbox" id="setting-motion">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </div>
+
+        <div class="setting-row vertical">
+          <span class="setting-label">Text Size</span>
+          <div class="slider-row">
+            <span class="slider-label-sm">A</span>
+            <input type="range" id="setting-fontsize" min="14" max="20" value="16" class="slider">
+            <span class="slider-label-lg">A</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Account -->
+      <section class="settings-section">
+        <h3 class="section-title">ACCOUNT</h3>
+        <button class="btn-secondary" id="btn-logout" style="width: 100%; color: #ef4444; border-color: #fecaca;">
+          Log Out
+        </button>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ========== FONT SETTINGS SCREEN ========== -->
+  <div class="screen" id="screen-font-settings">
+    <div class="container">
+      
+      <header class="subheader">
+        <button class="back-btn" data-back aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <div class="font-settings-header">
+          <h2 class="font-settings-title">Font Settings</h2>
+          <p class="font-settings-subtitle">Customize your reading experience</p>
+        </div>
+      </header>
+
+      <!-- Font Color Section -->
+      <section class="font-settings-section">
+        <h3 class="section-title">FONT COLOR</h3>
+        <div class="font-color-options">
+          <label class="font-color-option">
+            <input type="radio" name="font-color" value="blue" checked>
+            <div class="font-color-circle blue selected">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span class="font-color-label">Original</span>
+          </label>
+          <label class="font-color-option">
+            <input type="radio" name="font-color" value="white">
+            <div class="font-color-circle white">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span class="font-color-label">White</span>
+          </label>
+          <label class="font-color-option">
+            <input type="radio" name="font-color" value="black">
+            <div class="font-color-circle black">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <span class="font-color-label">Black</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Font Size Section -->
+      <section class="font-settings-section">
+        <h3 class="section-title">FONT SIZE</h3>
+        <div class="font-size-grid">
+          <button class="font-size-btn" data-size="tiny" data-value="12">
+            <span class="font-size-preview" style="font-size: 12px;">Aa</span>
+            <span class="font-size-label">Tiny</span>
+          </button>
+          <button class="font-size-btn" data-size="small" data-value="14">
+            <span class="font-size-preview" style="font-size: 14px;">Aa</span>
+            <span class="font-size-label">Small</span>
+          </button>
+          <button class="font-size-btn active" data-size="default" data-value="16">
+            <span class="font-size-preview" style="font-size: 16px;">Aa</span>
+            <span class="font-size-label">Default</span>
+            <svg class="font-size-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </button>
+          <button class="font-size-btn" data-size="medium" data-value="18">
+            <span class="font-size-preview" style="font-size: 18px;">Aa</span>
+            <span class="font-size-label">Medium</span>
+          </button>
+          <button class="font-size-btn" data-size="large" data-value="20">
+            <span class="font-size-preview" style="font-size: 20px;">Aa</span>
+            <span class="font-size-label">Large</span>
+          </button>
+          <button class="font-size-btn" data-size="extra-large" data-value="24">
+            <span class="font-size-preview" style="font-size: 24px;">Aa</span>
+            <span class="font-size-label">Extra Large</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Live Preview Section -->
+      <section class="font-settings-section">
+        <h3 class="section-title">LIVE PREVIEW</h3>
+        <div class="live-preview" id="font-live-preview">
+          <p class="preview-text">"The secret of getting ahead is getting started."</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ========== THEMES SCREEN ========== -->
+  <div class="screen" id="screen-themes">
+    <div class="container">
+      
+      <header class="subheader">
+        <button class="back-btn" data-back aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <div class="screen-header-text">
+          <h2 class="subheader-title">Themes</h2>
+          <p class="screen-subtitle">Choose your focus environment</p>
+        </div>
+      </header>
+
+      <div class="themes-grid">
+        <button class="theme-card selected" data-theme="default">
+          <div class="theme-card-preview default-preview">
+            <div class="theme-bar white"></div>
+            <div class="theme-bar gray"></div>
+          </div>
+          <span class="theme-card-name">Default</span>
+          <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+
+        <button class="theme-card" data-theme="dark">
+          <div class="theme-card-preview dark-preview">
+            <div class="theme-bar dark"></div>
+            <div class="theme-bar dark-gray"></div>
+          </div>
+          <span class="theme-card-name">Dark</span>
+          <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+
+        <button class="theme-card" data-theme="sage">
+          <div class="theme-card-preview sage-preview">
+            <div class="theme-bar sage"></div>
+            <div class="theme-bar sage-light"></div>
+          </div>
+          <span class="theme-card-name">Sage</span>
+          <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+
+        <button class="theme-card" data-theme="lavender">
+          <div class="theme-card-preview lavender-preview">
+            <div class="theme-bar lavender"></div>
+            <div class="theme-bar lavender-light"></div>
+          </div>
+          <span class="theme-card-name">Lavender</span>
+          <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+
+        <button class="theme-card" data-theme="rose">
+          <div class="theme-card-preview rose-preview">
+            <div class="theme-bar rose"></div>
+            <div class="theme-bar rose-light"></div>
+          </div>
+          <span class="theme-card-name">Rose</span>
+          <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+
+        <button class="theme-card" data-theme="sky">
+          <div class="theme-card-preview sky-preview">
+            <div class="theme-bar sky"></div>
+            <div class="theme-bar sky-light"></div>
+          </div>
+          <span class="theme-card-name">Sky</span>
+          <svg class="theme-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== AMBIENT SOUND SCREEN ========== -->
+  <div class="screen" id="screen-ambient">
+    <div class="container">
+      
+      <header class="subheader">
+        <button class="back-btn" data-back aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <div class="screen-header-text">
+          <h2 class="subheader-title">Ambient Sound</h2>
+          <p class="screen-subtitle">Choose sounds to help you focus</p>
+        </div>
+      </header>
+
+      <div class="sound-grid">
+        <button class="sound-card selected" data-sound="rainfall">
+          <svg class="sound-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 16.25"/>
+            <line x1="8" y1="16" x2="8" y2="20"/>
+            <line x1="12" y1="18" x2="12" y2="22"/>
+            <line x1="16" y1="16" x2="16" y2="20"/>
+          </svg>
+          <span class="sound-name">Rainfall</span>
+          <svg class="sound-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+
+        <button class="sound-card" data-sound="whitenoise">
+          <svg class="sound-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 12h2l2-7 3 14 3-7 2 4h8"/>
+          </svg>
+          <span class="sound-name">White Noise</span>
+          <svg class="sound-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="card live-preview-card">
+        <span class="preview-label">LIVE PREVIEW</span>
+        <div class="preview-playing">
+          <button class="play-pause-btn" id="play-pause-btn" aria-label="Play/Pause">
+            <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+              <rect x="6" y="4" width="4" height="16"/>
+              <rect x="14" y="4" width="4" height="16"/>
+            </svg>
+          </button>
+          <span>Playing: <em id="playing-sound-name">Rainfall</em></span>
+        </div>
+        <div class="volume-control">
+          <svg class="volume-icon-low" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          </svg>
+          <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="50">
+          <svg class="volume-icon-high" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== AFFIRMATIONS SCREEN ========== -->
+  <div class="screen" id="screen-affirmations">
+    <div class="container">
+      
+      <header class="subheader">
+        <button class="back-btn" data-back aria-label="Go back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <div class="screen-header-text">
+          <h2 class="subheader-title">Affirmations</h2>
+          <p class="screen-subtitle">Daily reminders to keep you on track</p>
+        </div>
+      </header>
+
+      <div class="affirmation-grid">
+        <button class="affirmation-card" data-category="motivation">
+          <svg class="affirmation-icon" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          <span class="affirmation-name">Motivation</span>
+          <svg class="affirmation-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+
+        <button class="affirmation-card selected" data-category="productivity">
+          <svg class="affirmation-icon" viewBox="0 0 24 24" fill="currentColor">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+            <polyline points="17 6 23 6 23 12"/>
+          </svg>
+          <span class="affirmation-name">Productivity</span>
+          <svg class="affirmation-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+
+        <button class="affirmation-card" data-category="selfcare">
+          <svg class="affirmation-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="affirmation-name">Self-Care</span>
+          <svg class="affirmation-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+
+        <button class="affirmation-card" data-category="confidence">
+          <svg class="affirmation-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <span class="affirmation-name">Confidence</span>
+          <svg class="affirmation-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+
+        <button class="affirmation-card" data-category="gratitude">
+          <svg class="affirmation-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            <path d="M12 8v8m-4-4h8" stroke="white" stroke-width="2"/>
+          </svg>
+          <span class="affirmation-name">Gratitude</span>
+          <svg class="affirmation-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+
+        <button class="affirmation-card" data-category="dailyzen">
+          <svg class="affirmation-icon" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="8" r="5"/>
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <path d="M12 3v2m0 6v2"/>
+          </svg>
+          <span class="affirmation-name">Daily Zen</span>
+          <svg class="affirmation-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="card affirmation-preview-card">
+        <span class="preview-label">LIVE PREVIEW</span>
+        <div class="affirmation-quote">
+          <svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor" opacity="0.3">
+            <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/>
+          </svg>
+          <p class="quote-text" id="affirmation-quote-text">"I am capable of achieving everything I set my mind to today."</p>
+          <span class="quote-source">— PRODUCTIVITY PACK</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========== LOGIN SCREEN ========== -->
+  <div class="screen" id="screen-login">
+    <div class="container">
+
+      <div class="login-hero">
+        <div class="login-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+        </div>
+        <h2 class="login-title">Welcome Back</h2>
+        <p class="login-subtitle">Sign in with your Canvas account to get started.</p>
+      </div>
+
+      <button class="btn-primary login-btn" id="login-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+          <polyline points="10 17 15 12 10 7"/>
+          <line x1="15" y1="12" x2="3" y2="12"/>
+        </svg>
+        Log In with Canvas
+      </button>
+
+      <p class="login-status" id="login-status"></p>
+
+    </div>
+  </div>
+
+  <script src="extension.js"></script>
+</body>
+
+</html>

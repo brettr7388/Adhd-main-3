@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcPing";
+
+package ping;
+
+service Ping {
+  rpc Ping (PingRequest) returns (PingReply);
+}
+
+message PingRequest {
+  int32 request = 1;
+}
+
+message PingReply {
+  int32 reply = 1;
+}

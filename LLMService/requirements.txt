@@ -1,0 +1,5 @@
+openai>=1.0.0
+python-dotenv
+pdf2image
+grpcio
+grpcio-tools

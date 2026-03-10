@@ -1,0 +1,33 @@
+.quiz-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 48px 24px 80px;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #f6f1ff, #f4f6fb 40%, #eef2f7 100%);
+}
+
+.quiz-title {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  margin-bottom: 16px;
+  text-align: center;
+  color: #1f2430;
+}
+
+.login-cta {
+  margin-top: 20px;
+}
+
+.login-cta__button {
+  font-size: 1.05rem;
+  padding: 16px 32px;
+}
+
+.loading-wrapper {
+  padding-top: 120px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}

@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcOAuth";
+
+package oauth;
+
+service OAuth {
+  rpc GetOAuthUrl (GetOAuthUrlRequest) returns (GetOAuthUrlReply);
+  rpc ExchangeCodeForToken (ExchangeCodeForTokenRequest) returns (ExchangeCodeForTokenResponse);
+  rpc RefreshToken(RefreshTokenRequest) returns (RefreshTokenResponse);
+  rpc GetIdFromJwtToken(GetIdRequest) returns (GetIdResponse);
+}
+
+message GetOAuthUrlRequest {
+  string State = 1;
+}
+
+message GetOAuthUrlReply {
+  string OAuthUrl = 1;
+}
+
+message ExchangeCodeForTokenRequest {
+  string code = 1;
+}
+
+message ExchangeCodeForTokenResponse {
+  string accessToken = 1;
+  string refreshToken = 2;
+  int32 expiresIn = 3;
+  string id = 4;
+  int64 issueTimeInUnix = 5;
+}
+
+message RefreshTokenRequest {
+  string refreshToken = 1;
+}
+
+message RefreshTokenResponse {
+  string accessToken = 1;
+  int32 expiresIn = 2;
+  int64 issueTimeInUnix = 3;
+}
+
+message GetIdRequest {
+}
+
+message GetIdResponse {
+  string UserId = 1;
+}

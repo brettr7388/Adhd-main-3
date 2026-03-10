@@ -1,0 +1,142 @@
+syntax = "proto3";
+
+option csharp_namespace = "GatewayService.Protos";
+
+package user;
+
+service UserService {
+  rpc CreateQuiz (CreateQuizRequest) returns (QuizResponse);
+  rpc GetQuizzes (GetQuizzesRequest) returns (GetQuizzesResponse);
+  rpc GetQuiz (GetQuizRequest) returns (QuizResponse);
+  rpc GenerateUuid (GenerateUuidRequest) returns (GenerateUuidResponse);
+  rpc CheckPoll (CheckPollRequest) returns (CheckPollResponse);
+  rpc DeleteQuiz (DeleteQuizRequest) returns (DeleteQuizResponse);
+  rpc GetSummarizedDocuments (GetSummarizedDocumentsRequest) returns (GetSummarizedDocumentsResponse);
+  rpc GenerateQuizFromPage (GenerateQuizFromPageRequest) returns (GenerateQuizFromPageResponse);
+  rpc CheckQuizPoll (CheckQuizPollRequest) returns (CheckQuizPollResponse);
+  rpc PrioritizeAssignments (PrioritizeAssignmentsRequest) returns (PrioritizeAssignmentsResponse);
+  rpc CheckPrioritizationPoll (CheckPrioritizationPollRequest) returns (CheckPrioritizationPollResponse);
+}
+
+message Question {
+    string text = 1;
+    repeated string choices = 2;
+    int32 correct_answer_index = 3;
+}
+
+message Quiz {
+    string id = 1;
+    string user_id = 2;
+    string title = 3;
+    repeated Question questions = 4;
+}
+
+message CreateQuizRequest {
+    string title = 1;
+    repeated Question questions = 2;
+}
+
+message QuizResponse {
+    string id = 1;
+    string user_id = 2;
+    string title = 3;
+    repeated Question questions = 4;
+}
+
+message GetQuizzesRequest {
+    int32 limit = 1;
+}
+
+message GetQuizzesResponse {
+    repeated Quiz quizzes = 1;
+}
+
+message GetQuizRequest {
+    string quiz_id = 1;
+}
+
+message GenerateUuidRequest {
+    string url = 1;
+    string doc_content = 2;
+}
+
+message GenerateUuidResponse {
+    string uuid = 1;
+}
+
+message CheckPollRequest {
+    string uuid = 1;
+}
+
+message CheckPollResponse {
+    bool is_ready = 1;
+    string document_content = 2; // Empty if not ready
+}
+
+message DeleteQuizRequest {
+    string quiz_id = 1;
+}
+
+message DeleteQuizResponse {
+    bool success = 1;
+    string message = 2; // Fixed syntax error from plan
+}
+
+message GetSummarizedDocumentsRequest {
+    int32 limit = 1;
+}
+
+message SummarizedDocumentDto {
+    string id = 1;
+    string url = 2;
+    string content = 3;
+    string created_at = 4; 
+}
+
+message GetSummarizedDocumentsResponse {
+    repeated SummarizedDocumentDto documents = 1;
+}
+
+message GenerateQuizFromPageRequest {
+    string url = 1;
+    string doc_content = 2;
+}
+
+message GenerateQuizFromPageResponse {
+    string uuid = 1;
+}
+
+message CheckQuizPollRequest {
+    string uuid = 1;
+}
+
+message CheckQuizPollResponse {
+    bool is_ready = 1;
+    string quiz_id = 2;
+}
+
+message AssignmentInput {
+    string id = 1;
+    string name = 2;
+    string description = 3;
+    string due_at = 4;
+    double points_possible = 5;
+    string course_id = 6;
+}
+
+message PrioritizeAssignmentsRequest {
+    repeated AssignmentInput assignments = 1;
+}
+
+message PrioritizeAssignmentsResponse {
+    string uuid = 1;
+}
+
+message CheckPrioritizationPollRequest {
+    string uuid = 1;
+}
+
+message CheckPrioritizationPollResponse {
+    bool is_ready = 1;
+    string json_content = 2; // Will hold the serialized PrioritizedTaskList
+}

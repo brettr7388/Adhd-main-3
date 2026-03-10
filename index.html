@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Canvas ADHD Helper - Auth Manager</title>
+  <style>
+    .hidden { display: none; }
+    button { margin: 10px 0; padding: 10px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Canvas ADHD Auth</h1>
+  
+  <div id="login-section">
+    <button id="btn">Login with Canvas</button>
+  </div>
+
+  <div id="auth-section" class="hidden">
+    <h3>Status: Logged In</h3>
+    <button id="fetch-assignments-btn">Fetch Assignments</button>
+    <pre id="out">(Tokens will appear here)</pre>
+    <button id="logout-btn" style="color: red;">Logout</button>
+  </div>
+
+  <script>
+    const out = document.getElementById("out");
+    const loginSection = document.getElementById("login-section");
+    const authSection = document.getElementById("auth-section");
+
+    // Memory-only storage for the access token (Security Requirement)
+    let memoryAccessToken = null;
+
+    const allowedOrigins = new Set([
+      "http://localhost:5046",
+      "http://159.203.93.176:8080",
+      "https://gateway.delightfulhill-32f3d4b4.eastus.azurecontainerapps.io"
+    ]);
+
+    // Handle incoming tokens from the OAuth Redirect
+    window.addEventListener("message", (event) => {
+      if (!allowedOrigins.has(event.origin)) return;
+      
+      if (event.data?.type === "oauth_result") {
+        memoryAccessToken = event.data.accessToken;
+        out.textContent = `Access Token Acquired: ${memoryAccessToken.substring(0, 10)}...`;
+        
+        // UI State: Enable buttons
+        loginSection.classList.add('hidden');
+        authSection.classList.remove('hidden');
+
+        // Optional: Send a notification back to the extension background
+        chrome.runtime?.sendMessage({ action: "auth_success" });
+      }
+    });
+
+    // 1. LOGIN LOGIC
+    document.getElementById("btn").addEventListener("click", async () => {
+      try {
+        const resp = await fetch("https://gateway.delightfulhill-32f3d4b4.eastus.azurecontainerapps.io/login", {
+          method: "GET",
+          headers: { "Accept": "application/json" }
+        });
+
+        if (!resp.ok) throw new Error(`Login trigger failed: ${resp.status}`);
+
+        const data = await resp.json();
+        window.open(data.url, "_blank"); // Opens Canvas Auth
+      } catch (err) {
+        console.error(err);
+        alert("Failed to start login flow.");
+      }
+    });
+
+    // 2. FETCH ASSIGNMENTS (With 401/4XX Handling)
+    document.getElementById("fetch-assignments-btn").addEventListener("click", async () => {
+      await apiRequestWithRetry("https://gateway.delightfulhill-32f3d4b4.eastus.azurecontainerapps.io/assignments");
+    });
+
+    // 3. UNIVERSAL API CALLER WITH RETRY LOGIC
+    async function apiRequestWithRetry(endpoint) {
+      if (!memoryAccessToken) {
+        return forceLogout("No access token in memory.");
+      }
+
+      try {
+        let response = await fetch(endpoint, {
+          method: "GET",
+          headers: { "Authorization": `Bearer ${memoryAccessToken}` }
+        });
+
+        // 401 Handling: Access Token might be expired
+        if (response.status === 401) {
+          console.log("401 Detected. Attempting Refresh...");
+          const refreshed = await attemptTokenRefresh();
+          
+          if (refreshed) {
+            // Retry the original request ONCE
+            response = await fetch(endpoint, {
+              method: "GET",
+              headers: { "Authorization": `Bearer ${memoryAccessToken}` }
+            });
+          } else {
+            return forceLogout("Refresh failed.");
+          }
+        }
+
+        // 4XX (Other than 401) Handling: Don't retry
+        if (!response.ok) {
+          throw new Error(`Request failed with status: ${response.status}`);
+        }
+
+        const data = await response.json();
+        out.textContent = JSON.stringify(data, null, 2);
+
+      } catch (err) {
+        console.error("API Error:", err);
+        forceLogout("Non-retryable error occurred.");
+      }
+    }
+
+    // 4. REFRESH TOKEN LOGIC
+    async function attemptTokenRefresh() {
+      try {
+        // Browser will automatically send 'refresh_token' cookie if set as HttpOnly
+        const resp = await fetch("https://gateway.delightfulhill-32f3d4b4.eastus.azurecontainerapps.io/refresh", {
+          method: "POST"
+        });
+
+        if (resp.ok) {
+          const data = await resp.json();
+          memoryAccessToken = data.accessToken; // Update memory
+          return true;
+        }
+        return false;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    // 5. LOGOUT / FORCE LOGIN
+    function forceLogout(reason) {
+      console.warn("Logging out:", reason);
+      memoryAccessToken = null;
+      authSection.classList.add('hidden');
+      loginSection.classList.remove('hidden');
+      out.textContent = "(Logged out - please login again)";
+    }
+
+    document.getElementById("logout-btn").addEventListener("click", () => forceLogout("User clicked logout"));
+  </script>
+</body>
+</html>

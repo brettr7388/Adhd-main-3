@@ -1,0 +1,21 @@
+{
+  "id": "demo123",
+  "title": "Demo Quiz",
+  "questions": [
+    {
+      "text": "What is 2 + 2? meow meow meow",
+      "choices": ["1", "2", "3", "Rustful"],
+      "correctAnswerIndex": 3
+    },
+    {
+      "text": "Capital of France?",
+      "choices": ["Berlin", "Paris", "Rome", "Madrid"],
+      "correctAnswerIndex": 1
+    },
+    {
+      "text": "The answer is true",
+      "choices": ["True", "False", "", ""],
+      "correctAnswerIndex": 0
+    }
+  ]
+}

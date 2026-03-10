@@ -1,0 +1,582 @@
+/* Root Panel */
+#adhd-dashboard-panel {
+  height: 100%;
+  min-height: 100% !important;
+  margin: 0 !important;
+  background: #f8faff;
+  border-left: 1px solid #e5e7eb;
+  padding-bottom: 0;
+  padding-top: 0;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Layout */
+.adhd-panel-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Affirmation */
+.adhd-affirmation-card {
+  background: #5a7ed1;
+  color: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.4);
+}
+
+.adhd-affirmation-text {
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.adhd-affirmation-footer {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #ffffff;
+}
+
+/* Timer */
+.adhd-timer-section {
+  text-align: center;
+}
+
+.adhd-timer-section h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #5a7ed1;
+  margin-bottom: 12px;
+}
+
+.adhd-timer-circle {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto;
+}
+
+.adhd-timer-circle svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.adhd-timer-bg {
+  fill: none;
+  stroke: #e5e7eb;
+  stroke-width: 6;
+}
+
+.adhd-timer-progress {
+  fill: none;
+  stroke: #5a7ed1;
+  stroke-width: 8;
+  stroke-dasharray: 552;
+  stroke-dashoffset: 138;
+  stroke-linecap: round;
+}
+
+.adhd-timer-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.adhd-timer-text .time {
+  font-size: 36px;
+  font-weight: 800;
+  color: #5a7ed1;
+}
+
+.adhd-timer-text .label {
+  font-size: 10px;
+  text-transform: uppercase;
+  text-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  letter-spacing: 0.12em;
+  background: none !important;
+  color: #d1a41a; 
+}
+
+/* Presets */
+.adhd-presets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.preset {
+  border-radius: 12px;
+  padding: 12px;
+  background: white;
+  border: 2px solid #e5e7eb;
+  cursor: pointer;
+  text-align: center;
+}
+
+.preset.active {
+  background: #5a7ed1;
+  color: white;
+  border-color: #5a7ed1;
+}
+
+.preset span {
+  font-size: 10px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* Start Button */
+.adhd-start-btn {
+  padding: 16px;
+  border-radius: 14px;
+  background: #5a7ed1;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+
+.adhd-start-btn:active {
+  transform: scale(0.98);
+}
+
+/* Progress */
+.adhd-progress-card {
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+}
+
+.adhd-progress-card h4 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #5a7ed1;
+  margin-bottom: 12px;
+}
+
+.adhd-progress-bars {
+  display: flex;
+  gap: 6px;
+}
+
+.adhd-progress-bars span {
+  flex: 1;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 4px;
+}
+
+.adhd-progress-bars span.done {
+  background: #5a7ed1;
+}
+
+.adhd-progress-card p {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 10px;
+}
+
+/* Remove Canvas sidebar padding */
+body.adhd-focus-mode #right-side-wrapper,
+body.adhd-focus-mode #right-side,
+body.adhd-focus-mode .ic-app-main-content__secondary {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Kill Canvas Focus Mode pill (top green bubble) */
+body.adhd-focus-mode [aria-label*="Focus"],
+body.adhd-focus-mode [aria-label*="focus"],
+body.adhd-focus-mode [data-testid*="focus"],
+body.adhd-focus-mode .css-1gtoopq {
+  display: none !important;
+}
+
+/* Focus Mode Toast */
+#adhd-focus-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #22c55e;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 10px 30px rgba(34, 197, 94, 0.4);
+  z-index: 2147483647;
+  opacity: 0;
+  animation: toast-in 0.3s ease forwards;
+}
+
+#adhd-focus-toast.hide {
+  animation: toast-out 0.3s ease forwards;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+}
+
+/* Controls container */
+.adhd-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+/* Primary button (Start / Pause) */
+.adhd-primary-btn {
+  background: #5a7ed1;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  min-width: 120px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.adhd-primary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(90, 126, 209, 0.35);
+}
+
+/* Secondary button (End) */
+.adhd-secondary-btn {
+  background: white;
+  color: #333;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  min-width: 120px;
+}
+
+
+/* ===== Priority Section ===== */
+
+.adhd-priority-section {
+  margin-bottom: 48px;
+}
+
+.priority-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.priority-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.view-all-btn {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5a7ed1;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.view-all-btn:hover {
+  text-decoration: underline;
+}
+
+/* Grid */
+.priority-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* Card */
+.priority-card {
+  position: relative;
+  background: white;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.priority-card:hover {
+  border-color: rgba(37, 99, 235, 0.3);
+}
+
+/* Decorative circle */
+.priority-card-bg {
+  position: absolute;
+  top: -48px;
+  right: -48px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  opacity: 0.1;
+}
+
+/* Header row */
+.priority-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.more-icon {
+  color: #cbd5e1;
+}
+
+/* Badge */
+.priority-badge {
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  white-space: nowrap;
+  border-radius: 6px;
+}
+
+/* Color variants */
+.priority-red .priority-badge {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+.priority-red .priority-card-bg {
+  background: #ef4444;
+}
+
+.priority-amber .priority-badge {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+.priority-amber .priority-card-bg {
+  background: #f59e0b;
+}
+
+.priority-blue .priority-badge {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+.priority-blue .priority-card-bg {
+  background: #3b82f6;
+}
+
+/* Text */
+.priority-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #1e293b;
+}
+
+.priority-card-meta {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 16px;
+}
+
+/* Action button */
+.priority-action-btn {
+  width: 100%;
+  padding: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.priority-action-btn:hover {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.adhd-priority-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Title slightly smaller */
+.priority-card h3 {
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+/* Course text tighter */
+.priority-card p {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 1100px) {
+  .adhd-priority-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .adhd-priority-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#adhd-coming-up-enhancement {
+  margin-top: 16px;
+}
+
+.adhd-coming-up-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Affirmation */
+.adhd-affirmation-card {
+  background: #5a7ed1;
+  color: white;
+  padding: 16px;
+  border-radius: 18px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.affirm-text {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.affirm-label {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+/* Mini Timer */
+.adhd-mini-timer {
+  background: #f7f9fc;
+  border-radius: 16px;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+
+.mini-time .time {
+  font-size: 28px;
+  font-weight: 700;
+  display: block;
+  color: #5a7ed1;
+}
+
+.mini-time .label {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #888;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.adhd-start-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 14px;
+  border: none;
+  background: #5a7ed1;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.adhd-start-btn:hover {
+  opacity: 0.9;
+}
+
+/* DEFAULT */
+body[data-adhd-theme="default"] .adhd-affirmation-card {
+  background: #5e7bdc;
+}
+
+/* DARK */
+body[data-adhd-theme="dark"] .adhd-affirmation-card {
+  background: #2a2f45;
+  color: #ffffff;
+}
+
+/* SAGE */
+body[data-adhd-theme="sage"] .adhd-affirmation-card {
+  background: #6f8a7d;
+}
+
+/* LAVENDER */
+body[data-adhd-theme="lavender"] .adhd-affirmation-card {
+  background: #8a7ca8;
+}
+
+/* ROSE */
+body[data-adhd-theme="rose"] .adhd-affirmation-card {
+  background: #b07a7a;
+}
+
+/* SKY */
+body[data-adhd-theme="sky"] .adhd-affirmation-card {
+  background: #6f9bc1;
+}

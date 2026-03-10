@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcValidation";
+
+package validation;
+
+service Validation {
+  rpc ValidateToken (ValidateTokenRequest) returns (ValidateTokenReply);
+}
+
+message ValidateTokenRequest {
+  string token = 1;
+}
+
+message ValidateTokenReply {
+  bool isValid = 1;
+}

@@ -1,0 +1,60 @@
+{
+  "manifest_version": 3,
+  "name": "Canvas ADHD Focus Helper",
+  "version": "1.0",
+  "description": "Simplify Canvas UI for better focus and productivity",
+  "permissions": [
+    "storage",
+    "notifications",
+    "alarms",
+    "scripting",
+    "tabs",
+    "windows",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": ["content/dashboardFocus.js", "content/content.js"],
+      "css": ["content/focus.css", "content/dashboardFocus.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "content/background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "extension/dashboard.html",
+        "extension/extension.html",
+        "extension/extension.css",
+        "extension/extension.js",
+        "extension/offscreen.html",
+        "extension/offscreen.js",
+        "extension/audio/*.mp3"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+    
+  ]
+}

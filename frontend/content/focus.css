@@ -1,0 +1,897 @@
+/* ============================================
+   Focus Mode Content Script Styles
+   Calm, ADHD-Friendly Design System
+   ============================================ */
+
+/* Theme styles - Light themes with soft colors 
+body.theme-light,
+body.theme-pastel {
+  --adhd-bg: #f5f6f8;
+  --adhd-text: #1a1d21;
+  --adhd-text-secondary: #5c6370;
+}
+
+body.theme-light {
+  background-color: #f5f6f8 !important;
+  color: #1a1d21 !important;
+}
+
+body.theme-light #main,
+body.theme-light .ic-app-main-content {
+  background-color: #f5f6f8 !important;
+}
+
+body.theme-pastel {
+  background-color: #faf8f5 !important;
+  color: #3d3d3d !important;
+}
+
+body.theme-pastel #main,
+body.theme-pastel .ic-app-main-content {
+  background-color: #faf8f5 !important;
+}*/
+
+/* Dark theme - softer dark for reduced eye strain */
+/*body.theme-dark {
+  background-color: #1e2128 !important;
+  color: #e8eaed !important;
+}
+
+body.theme-dark #main,
+body.theme-dark .ic-app-main-content,
+body.theme-dark #application,
+body.theme-dark #wrapper,
+body.theme-dark .ic-app,
+body.theme-dark .ic-app-main-layout,
+body.theme-dark .ic-Layout-contentWrapper,
+body.theme-dark .ic-Layout-contentMain {
+  background-color: #1e2128 !important;
+  color: #e8eaed !important;
+}
+
+// Dark mode for Canvas course cards 
+body.theme-dark .ic-DashboardCard {
+  background: #2d3436 !important;
+  border-color: #3d4448 !important;
+  color: #e8eaed !important;
+}
+
+body.theme-dark .ic-DashboardCard__header {
+  background: #1a1d21 !important;
+}
+
+body.theme-dark .ic-DashboardCard__header_title,
+body.theme-dark .ic-DashboardCard__header_subtitle {
+  color: #e8eaed !important;
+}
+
+// Dark mode for navigation 
+body.theme-dark .ic-app-nav {
+  background: #1a1d21 !important;
+  border-right-color: #3d4448 !important;
+}
+
+body.theme-dark .ic-app-header__menu-list-item-link {
+  color: #b8bcc0 !important;
+}
+
+body.theme-dark .ic-app-header__menu-list-item-link:hover {
+  background: #2d3436 !important;
+  color: #ffffff !important;
+}
+
+body.theme-dark .ic-app-header__menu-list-item-link.ic-app-header__menu-list-item-link--active {
+  background: #3d4448 !important;
+  color: #ffffff !important;
+}
+
+// Dark mode for right sidebar
+body.theme-dark #right-side,
+body.theme-dark #right-side-wrapper,
+body.theme-dark .coming_up {
+  background: #1e2128 !important;
+  color: #e8eaed !important;
+  border-color: #3d4448 !important;
+}
+
+// Dark mode for text elements 
+body.theme-dark h1,
+body.theme-dark h2,
+body.theme-dark h3,
+body.theme-dark h4,
+body.theme-dark p,
+body.theme-dark span,
+body.theme-dark div,
+body.theme-dark a:not(.ic-app-header__menu-list-item-link) {
+  color: #e8eaed !important;
+}
+
+body.theme-dark a {
+  color: #60a5fa !important;
+}
+
+body.theme-dark a:hover {
+  color: #93c5fd !important;
+}
+
+// Dark mode for buttons
+body.theme-dark button,
+body.theme-dark .Button {
+  background: #3d4448 !important;
+  color: #e8eaed !important;
+  border-color: #4a5568 !important;
+}
+
+body.theme-dark button:hover,
+body.theme-dark .Button:hover {
+  background: #4a5568 !important;
+}
+
+// High contrast for accessibility 
+body.theme-high-contrast {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+body.theme-high-contrast #main,
+body.theme-high-contrast .ic-app-main-content {
+  background-color: #000000 !important;
+}
+
+// Sepia - warm, reduced blue light 
+body.theme-sepia {
+  background-color: #f5f0e6 !important;
+  color: #4a4235 !important;
+}
+
+body.theme-sepia #main,
+body.theme-sepia .ic-app-main-content {
+  background-color: #f5f0e6 !important;
+}*/
+
+/* ============================================
+   Font Size Presets
+   ============================================ */
+body.font-small {
+  font-size: 13px !important;
+}
+
+body.font-medium {
+  font-size: 15px !important;
+}
+
+body.font-large {
+  font-size: 17px !important;
+}
+
+body.font-xlarge {
+  font-size: 19px !important;
+}
+
+/* ============================================
+   Focus Mode Indicator - Calm & Unobtrusive
+   ============================================ */
+/*body.adhd-focus-mode::before {
+  content: "🎯 Focus Mode";
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  color: #1a1d21;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e2e5e9;
+  animation: fadeInDown 0.3s ease;
+}*/
+
+/* Success state - soft green accent */
+/*body.adhd-focus-mode.focus-active::before {
+  background: linear-gradient(135deg, #ffffff 0%, rgba(107, 199, 133, 0.12) 100%);
+  border-color: #6bc785;
+  color: #4a8b5c;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}*/
+
+/* Respect reduced motion preference */
+/*@media (prefers-reduced-motion: reduce) {
+  body.adhd-focus-mode::before {
+    animation: none;
+  }
+}*/
+
+/* ============================================
+   Focus Mode Content Script Styles
+   Calm, ADHD-Friendly Design System
+   ============================================ */
+
+/* Theme styles - Light themes with soft colors 
+body.theme-light,
+body.theme-pastel {
+  --adhd-bg: #f5f6f8;
+  --adhd-text: #1a1d21;
+  --adhd-text-secondary: #5c6370;
+}
+
+body.theme-light {
+  background-color: #f5f6f8 !important;
+  color: #1a1d21 !important;
+}
+
+body.theme-light #main,
+body.theme-light .ic-app-main-content {
+  background-color: #f5f6f8 !important;
+}
+
+body.theme-pastel {
+  background-color: #faf8f5 !important;
+  color: #3d3d3d !important;
+}
+
+body.theme-pastel #main,
+body.theme-pastel .ic-app-main-content {
+  background-color: #faf8f5 !important;
+}*/
+
+/* Dark theme - softer dark for reduced eye strain */
+/*body.theme-dark {
+  background-color: #1e2128 !important;
+  color: #e8eaed !important;
+}
+
+body.theme-dark #main,
+body.theme-dark .ic-app-main-content,
+body.theme-dark #application,
+body.theme-dark #wrapper,
+body.theme-dark .ic-app,
+body.theme-dark .ic-app-main-layout,
+body.theme-dark .ic-Layout-contentWrapper,
+body.theme-dark .ic-Layout-contentMain {
+  background-color: #1e2128 !important;
+  color: #e8eaed !important;
+}
+
+// Dark mode for Canvas course cards 
+body.theme-dark .ic-DashboardCard {
+  background: #2d3436 !important;
+  border-color: #3d4448 !important;
+  color: #e8eaed !important;
+}
+
+body.theme-dark .ic-DashboardCard__header {
+  background: #1a1d21 !important;
+}
+
+body.theme-dark .ic-DashboardCard__header_title,
+body.theme-dark .ic-DashboardCard__header_subtitle {
+  color: #e8eaed !important;
+}
+
+// Dark mode for navigation 
+body.theme-dark .ic-app-nav {
+  background: #1a1d21 !important;
+  border-right-color: #3d4448 !important;
+}
+
+body.theme-dark .ic-app-header__menu-list-item-link {
+  color: #b8bcc0 !important;
+}
+
+body.theme-dark .ic-app-header__menu-list-item-link:hover {
+  background: #2d3436 !important;
+  color: #ffffff !important;
+}
+
+body.theme-dark .ic-app-header__menu-list-item-link.ic-app-header__menu-list-item-link--active {
+  background: #3d4448 !important;
+  color: #ffffff !important;
+}
+
+// Dark mode for right sidebar
+body.theme-dark #right-side,
+body.theme-dark #right-side-wrapper,
+body.theme-dark .coming_up {
+  background: #1e2128 !important;
+  color: #e8eaed !important;
+  border-color: #3d4448 !important;
+}
+
+// Dark mode for text elements 
+body.theme-dark h1,
+body.theme-dark h2,
+body.theme-dark h3,
+body.theme-dark h4,
+body.theme-dark p,
+body.theme-dark span,
+body.theme-dark div,
+body.theme-dark a:not(.ic-app-header__menu-list-item-link) {
+  color: #e8eaed !important;
+}
+
+body.theme-dark a {
+  color: #60a5fa !important;
+}
+
+body.theme-dark a:hover {
+  color: #93c5fd !important;
+}
+
+// Dark mode for buttons
+body.theme-dark button,
+body.theme-dark .Button {
+  background: #3d4448 !important;
+  color: #e8eaed !important;
+  border-color: #4a5568 !important;
+}
+
+body.theme-dark button:hover,
+body.theme-dark .Button:hover {
+  background: #4a5568 !important;
+}
+
+// High contrast for accessibility 
+body.theme-high-contrast {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+body.theme-high-contrast #main,
+body.theme-high-contrast .ic-app-main-content {
+  background-color: #000000 !important;
+}
+
+// Sepia - warm, reduced blue light 
+body.theme-sepia {
+  background-color: #f5f0e6 !important;
+  color: #4a4235 !important;
+}
+
+body.theme-sepia #main,
+body.theme-sepia .ic-app-main-content {
+  background-color: #f5f0e6 !important;
+}*/
+
+/* ============================================
+   Font Size Presets
+   ============================================ */
+body.font-small {
+  font-size: 13px !important;
+}
+
+body.font-medium {
+  font-size: 15px !important;
+}
+
+body.font-large {
+  font-size: 17px !important;
+}
+
+body.font-xlarge {
+  font-size: 19px !important;
+}
+
+/* ============================================
+   Focus Mode Indicator - Calm & Unobtrusive
+   ============================================ */
+/*body.adhd-focus-mode::before {
+  content: "🎯 Focus Mode";
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffffff;
+  color: #1a1d21;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e2e5e9;
+  animation: fadeInDown 0.3s ease;
+}*/
+
+/* Success state - soft green accent */
+/*body.adhd-focus-mode.focus-active::before {
+  background: linear-gradient(135deg, #ffffff 0%, rgba(107, 199, 133, 0.12) 100%);
+  border-color: #6bc785;
+  color: #4a8b5c;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}*/
+
+/* Respect reduced motion preference */
+/*@media (prefers-reduced-motion: reduce) {
+  body.adhd-focus-mode::before {
+    animation: none;
+  }
+}*/
+
+/* =========================
+   DARK THEME SYSTEM
+========================= */
+
+[data-theme="dark"] {
+  --bg-main: #1e293b;
+  --bg-surface: #1e293b;
+  --bg-elevated: #1e293b;
+
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #94a3b8;
+
+  --accent: #3b82f6;
+  --border-soft: rgba(255,255,255,0.06);
+}
+
+
+/* Page background */
+[data-theme="dark"] body,
+[data-theme="dark"] #dashboard,
+[data-theme="dark"] .ic-Dashboard,
+[data-theme="dark"] .ic-Dashboard-content{
+  color: var(--text-primary) !important;
+}
+
+/* Cards */
+[data-theme="dark"] .priority-card,
+[data-theme="dark"] .adhd-priority-section,
+[data-theme="dark"] .events_list {
+  border: 1px solid rgba(255,255,255,0.06) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45) !important;
+}
+
+/* Sidebar */
+[data-theme="dark"] #right-side-wrapper {
+  background: var(--bg-elevated) !important;
+}
+
+/* Headings */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3 {
+  color: var(--text-primary) !important;
+}
+
+/* Muted text */
+[data-theme="dark"] .priority-card-meta,
+[data-theme="dark"] .ic-DashboardCard__header-subtitle {
+  color: var(--text-secondary) !important;
+}
+
+/* Buttons */
+[data-theme="dark"] .priority-action-btn,
+[data-theme="dark"] .adhd-primary-btn {
+  background: #2c3a52 !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-soft);
+}
+
+[data-theme="dark"] .priority-action-btn:hover {
+  background: #334155 !important;
+}
+
+[data-theme="dark"] .adhd-timer-bg {
+  stroke: rgba(255,255,255,0.08);
+}
+
+[data-theme="dark"] .adhd-timer-progress {
+  stroke: var(--accent);
+}
+
+[data-theme="dark"] .adhd-timer-text .time {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .adhd-timer-text .label {
+  color: #d1a41a; /* gold */
+}
+[data-theme="dark"] .adhd-affirmation-card {
+  background: linear-gradient(
+    135deg,
+    #1e3a8a,
+    #1e40af
+  );
+  color: white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+[data-theme="dark"] .adhd-affirmation-footer {
+  color: rgba(255,255,255,0.85);
+}
+
+[data-theme="dark"] .ic-app-header,
+[data-theme="dark"] .ic-app-header__menu-list {
+  background: #0b1120 !important;
+}
+
+[data-theme="dark"] .ic-DashboardCard {
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45) !important;
+}
+
+
+[data-theme="dark"] .ic-Dashboard-header,
+[data-theme="dark"] .ic-Dashboard__header,
+[data-theme="dark"] .unpublished_courses_redesign,
+[data-theme="dark"] .ic-DashboardCard__box__header {
+  background: #1e293b !important;
+  color: var(--text-primary) !important;
+  border: none !important;
+}
+
+[data-theme="dark"] .ic-Dashboard-sidebar {
+  background: var(--bg-surface) !important;
+  border-left: 1px solid rgba(255,255,255,0.06) !important;
+}
+
+[data-theme="dark"] .ic-Dashboard-sidebar * {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .btn,
+[data-theme="dark"] button,
+[data-theme="dark"] .Button {
+  background: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: none !important;
+}
+
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .Button--primary {
+  background: var(--accent) !important;
+  color: white !important;
+}
+
+/* Focus Mode Panel background */
+[data-theme="dark"] .adhd-panel,
+[data-theme="dark"] .adhd-container,
+[data-theme="dark"] .focus-mode-panel {
+  background: #1e293b !important;
+}
+
+/* ============================================
+   FORCE UNIFIED DARK SURFACE
+============================================ */
+
+[data-theme="dark"] body,
+[data-theme="dark"] #dashboard,
+[data-theme="dark"] .ic-Dashboard,
+[data-theme="dark"] .ic-Dashboard-content,
+[data-theme="dark"] .ic-app-main-content,
+[data-theme="dark"] .ic-Layout-contentMain {
+  background: #1e293b !important;
+}
+
+/* Course section containers */
+[data-theme="dark"] .unpublished_courses_redesign{
+  background: #1e293b !important;
+  border: none !important;
+}
+
+/* Course cards */
+[data-theme="dark"] .ic-DashboardCard {
+  box-shadow: none !important;
+  border: 1px solid rgba(255,255,255,0.05) !important;
+}
+
+/* Coming Up panel */
+[data-theme="dark"] #right-side-wrapper,
+[data-theme="dark"] #right-side,
+[data-theme="dark"] .coming_up {
+  background: #1e293b !important;
+}
+
+/* ============================================
+   REMOVE ALL DARK MODE SHADOWS
+============================================ */
+
+/* Priority panel */
+[data-theme="dark"] .priority-panel,
+[data-theme="dark"] .adhd-priority-section,
+[data-theme="dark"] .priority-card,
+[data-theme="dark"] .priority-wrapper {
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* Coming Up panel */
+[data-theme="dark"] #right-side-wrapper,
+[data-theme="dark"] #right-side,
+[data-theme="dark"] .coming_up,
+[data-theme="dark"] .events_list {
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* Course cards */
+[data-theme="dark"] .ic-DashboardCard {
+  box-shadow: none !important;
+}
+
+/* Extension timer panel */
+[data-theme="dark"] .adhd-timer-card,
+[data-theme="dark"] .adhd-affirmation-card {
+  box-shadow: none !important;
+}
+
+/* ============================================
+   REMOVE BORDERS FROM PANELS ONLY
+============================================ */
+
+[data-theme="dark"] .adhd-priority-section,
+[data-theme="dark"] #right-side-wrapper,
+[data-theme="dark"] #right-side,
+[data-theme="dark"] .events_list {
+  border: none !important;
+}
+
+/* Keep borders for cards */
+[data-theme="dark"] .ic-DashboardCard,
+[data-theme="dark"] .priority-card {
+  border: 1px solid rgba(255,255,255,0.06) !important;
+}
+
+
+/* ============================================
+   RESTORE PRIORITY BADGE COLORS
+============================================ */
+
+.priority-badge {
+  font-weight: 600;
+}
+
+/* Due Today */
+.priority-red .priority-badge {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444 !important;
+}
+
+/* Tomorrow */
+.priority-amber .priority-badge {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b !important;
+}
+
+/* In X Days */
+.priority-blue .priority-badge {
+  background: rgba(59, 130, 246, 0.15);
+  color: #3b82f6 !important;
+}
+
+/* ============================================
+   MATCH TIMER PRESET BUTTONS TO START BUTTON
+============================================ */
+
+[data-theme="dark"] .adhd-presets .preset {
+  background: #2c3a52 !important;
+  color: var(--text-primary) !important;
+  border: 1px solid rgba(255,255,255,0.06) !important;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+[data-theme="dark"] .adhd-presets .preset:hover {
+  background: #334155 !important;
+}
+
+/* Active preset */
+[data-theme="dark"] .adhd-presets .preset.active {
+  background: var(--accent) !important;
+  color: white !important;
+  border: none !important;
+}
+
+/* ============================================
+   KEEP COURSE HEADER COLORS
+   ONLY DARKEN WHITE LOWER SECTION
+============================================ */
+
+[data-theme="dark"] .ic-DashboardCard {
+  border: 1px solid rgba(255,255,255,0.06) !important;
+  box-shadow: none !important;
+}
+
+/* ONLY target white bottom area */
+[data-theme="dark"] .ic-DashboardCard__content,
+[data-theme="dark"] .ic-DashboardCard__footer {
+  background: #1e293b !important;
+}
+
+/* ============================================
+   PRIORITY CARDS FULL DARK
+============================================ */
+
+[data-theme="dark"] .priority-card {
+  background: #1e293b !important;
+  border: 1px solid rgba(255,255,255,0.06) !important;
+}
+
+/* ============================================
+   RESTORE EXACT DEFAULT BADGE COLORS
+============================================ */
+
+/* Due Today */
+.priority-red .priority-badge {
+  background: #fee2e2 !important;
+  color: #dc2626 !important;
+}
+
+/* Tomorrow */
+.priority-amber .priority-badge {
+  background: #fef3c7 !important;
+  color: #d97706 !important;
+}
+
+/* In X Days */
+.priority-blue .priority-badge {
+  background: #dbeafe !important;
+  color: #2563eb !important;
+}
+
+/* ============================================
+   DARK COURSE NAME STRIP ONLY
+============================================ */
+
+[data-theme="dark"] .ic-DashboardCard__box__container {
+  background: #1e293b !important;
+}
+
+/* Make course title text readable */
+[data-theme="dark"] .ic-DashboardCard__header-title,
+[data-theme="dark"] .ic-DashboardCard__box__container * {
+  color: var(--text-primary) !important;
+}
+
+/* ============================================
+   FORCE SINGLE UNIFIED DARK SURFACE
+============================================ */
+
+[data-theme="dark"] body,
+[data-theme="dark"] #dashboard,
+[data-theme="dark"] .ic-Dashboard,
+[data-theme="dark"] .ic-Dashboard-content,
+[data-theme="dark"] .ic-app-main-content,
+[data-theme="dark"] .ic-Layout-contentMain,
+[data-theme="dark"] .ic-app,
+[data-theme="dark"] .ic-app-nav,
+[data-theme="dark"] .ic-app-header,
+[data-theme="dark"] .ic-app-header__menu-list,
+[data-theme="dark"] #right-side-wrapper,
+[data-theme="dark"] #right-side {
+  background: #1e293b !important;
+}
+/* ============================================
+   FINAL LAYOUT SURFACE OVERRIDES
+============================================ */
+
+/* Dashboard purple header strip */
+[data-theme="dark"] .ic-Dashboard-header,
+[data-theme="dark"] .ic-Dashboard__header,
+[data-theme="dark"] .ic-Dashboard-header__layout {
+  background: #1e293b !important;
+}
+
+/* Left navigation full column (including bottom empty area) */
+[data-theme="dark"] .ic-app-nav,
+[data-theme="dark"] .ic-app-nav__menu-list,
+[data-theme="dark"] .ic-app-nav__menu-list-item,
+[data-theme="dark"] .ic-app-nav__secondary-navigation {
+  background: #1e293b !important;
+}
+
+/* Entire left sidebar wrapper */
+[data-theme="dark"] .ic-app {
+  background: #1e293b !important;
+}
+
+/* Right-side tiny gap (Canvas layout wrapper issue) */
+[data-theme="dark"] .ic-Layout-contentWrapper,
+[data-theme="dark"] .ic-Layout-columns,
+[data-theme="dark"] .ic-Layout-columns__content,
+[data-theme="dark"] .ic-Layout-columns__primary {
+  background: #1e293b !important;
+}
+
+/* ============================================
+   FORCE ABSOLUTE UNIFIED DARK BACKGROUND
+   (Fix left nav, footer, outer wrappers, gaps)
+============================================ */
+
+[data-theme="dark"] html,
+[data-theme="dark"] body,
+[data-theme="dark"] #application,
+[data-theme="dark"] #wrapper,
+[data-theme="dark"] #main,
+[data-theme="dark"] .ic-app,
+[data-theme="dark"] .ic-Layout-wrapper,
+[data-theme="dark"] .ic-Layout-columns,
+[data-theme="dark"] .ic-app-main-content,
+[data-theme="dark"] .ic-Layout-contentWrapper,
+[data-theme="dark"] .ic-Layout-contentMain,
+[data-theme="dark"] #not_right_side,
+[data-theme="dark"] #content-wrapper,
+[data-theme="dark"] #content,
+[data-theme="dark"] #dashboard,
+[data-theme="dark"] .ic-dashboard-app {
+  background: #1e293b !important;
+}
+
+
+/* ============================================
+   LEFT GLOBAL NAVIGATION (Account/Admin/etc)
+============================================ */
+
+[data-theme="dark"] .ic-app-nav,
+[data-theme="dark"] .ic-app-header,
+[data-theme="dark"] .ic-app-header__main-navigation,
+[data-theme="dark"] .ic-app-header__secondary-navigation,
+[data-theme="dark"] .ic-app-header__menu-list {
+  background: #1e293b !important;
+}
+
+
+/* ============================================
+   FOOTER FIX
+============================================ */
+
+[data-theme="dark"] .ic-app-footer,
+[data-theme="dark"] #footer,
+[data-theme="dark"] .ic-app-footer__links {
+  background: #1e293b !important;
+  border: none !important;
+}
+
+
+/* ============================================
+   REMOVE ANY CANVAS GRADIENTS
+============================================ */
+
+[data-theme="dark"] .ic-Layout-watermark {
+  display: none !important;
+}
+
+
+/* ============================================
+   FIX RANDOM RIGHT-SIDE GAP (LAYOUT COLUMN)
+============================================ */
+
+[data-theme="dark"] .ic-Layout-columns > div {
+  background: #1e293b !important;
+}
+
+/* ============================================
+   FIX WHITE COURSE NAME STRIP (FINAL)
+============================================ */
+
+[data-theme="dark"] .ic-DashboardCard__box__container,
+[data-theme="dark"] .ic-DashboardCard__box__container > div,
+[data-theme="dark"] .ic-DashboardCard__box__container * {
+  background: #1e293b !important;
+  color: var(--text-primary) !important;
+}

@@ -1,0 +1,28 @@
+.notfound-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  text-align: center;
+  padding: 24px;
+}
+
+.notfound-img {
+  height: clamp(280px, 55vh, 640px);
+  width: auto;
+  max-width: 80vw;
+  opacity: 0.95;
+}
+
+.notfound-root h2 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+}
+
+.notfound-root p {
+  margin: 0;
+  font-size: 1.25rem;
+}

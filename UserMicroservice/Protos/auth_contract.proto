@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcOAuth";
+
+package oauth;
+
+service OAuth {
+  rpc GetIdFromJwtToken(GetIdRequest) returns (GetIdResponse);
+}
+
+message GetIdRequest {
+}
+
+message GetIdResponse {
+  string UserId = 1;
+}

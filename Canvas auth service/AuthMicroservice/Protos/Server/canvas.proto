@@ -1,0 +1,57 @@
+syntax = "proto3";
+import "google/protobuf/timestamp.proto";
+
+option csharp_namespace = "GrpcCanvas";
+
+package canvas;
+
+service Canvas {
+  rpc FetchClasses (FetchClassRequest) returns (FetchClassReply);
+  rpc FetchAssignments (FetchAssignmentsRequest) returns (FetchAssignmentsReply);
+}
+
+
+message FetchClassRequest {
+}
+
+message ClassRecord {
+    string id = 1;
+    string name = 2;
+    google.protobuf.Timestamp time = 3;
+}
+
+message FetchClassReply {
+    repeated ClassRecord ClassRecordList = 1;
+}
+
+message FetchAssignmentsRequest {
+}
+
+message AssignmentRecord {
+  string id = 1;
+  string description = 2;
+  double points_possible = 3;
+
+  google.protobuf.Timestamp created_at = 4;
+  google.protobuf.Timestamp due_at = 5;
+  google.protobuf.Timestamp lock_at = 6;
+
+  int32 grader_count = 7;
+  int32 assignment_group_id = 8;
+  int32 allowed_attempts = 9;
+
+  int32 course_id = 10;
+  string name = 11;
+
+  repeated string submission_types = 12;
+
+  bool has_submitted_submissions = 13;
+  bool is_quiz_assignment = 14;
+
+  string html_url = 15;
+  bool require_lockdown_browser = 16;
+}
+
+message FetchAssignmentsReply {
+  repeated AssignmentRecord assignmentRecordList = 1;
+}

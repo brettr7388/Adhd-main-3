@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package llm;
+option csharp_namespace = "GrpcLLM";
+
+service Llm {
+  rpc Generate (GenerateRequest) returns (GenerateReply);
+}
+
+message GenerateRequest {
+  string prompt_type = 1;
+  string content = 2;
+  string extra_info = 3;
+  bytes file_content = 4;
+  string file_name = 5;
+}
+
+message GenerateReply {
+  string message = 1;
+}

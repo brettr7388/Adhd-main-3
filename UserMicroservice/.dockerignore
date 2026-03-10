@@ -1,0 +1,35 @@
+# Build output
+bin/
+obj/
+out/
+
+# Local runtime artifacts
+*.db
+*.db-*
+*.log
+
+# User/local settings
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# IDE/editor metadata
+.vs/
+.vscode/
+.idea/
+
+# Git metadata
+.git/
+.gitignore
+.gitattributes
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker files not needed in build context
+docker-compose*.yml
+
+# Certs are excluded from image context
+Certs/
